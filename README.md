@@ -4,6 +4,10 @@
 
 The same obstruction persists on arbitrarily large connected graphs. For every even $k\ge 0$, the proof constructs a graph of order $7k+9$ and minimum degree two on which Staller can force at least $3k+4$ moves. The family has maximum degree at most four. [Construction and strategy](PROOF.md#an-infinite-family-of-connected-counterexamples)
 
+## Read the proof
+
+The [illustrated paper](staller-start-isolation.pdf) starts with the nine-vertex graph and a table covering every reply to Staller’s opening. The second theorem extends the strategy to arbitrarily large connected graphs. The [LaTeX source](staller-start-isolation.tex) includes both graph drawings. To rebuild the PDF, run `tectonic staller-start-isolation.tex` in this directory.
+
 ## Exact source and scope
 
 **GUESSED in the source.** Let $G$ be a graph of order $n$ with minimum degree at least two. Conjecture 5.3 asserts both $\iota_g(G)\le 3n/7$ and $\iota'_g(G)\le 3n/7$. The two quantities are the optimal game lengths with Dominator and Staller starting, respectively. The published statement has no ceiling. The source is Csilla Bujtás, Tanja Dravec, Michael A. Henning and Sandi Klavžar, *Bounds on the game isolation number and exact values for paths and cycles*, arXiv:2507.08503v3, §5, also published in *Discrete Mathematics & Theoretical Computer Science* 28(2), 2026. [Versioned text](https://arxiv.org/html/2507.08503v3#S5) · [Journal DOI](https://doi.org/10.46298/dmtcs.16132)
@@ -19,3 +23,19 @@ python3 verify.py
 ```
 
 [Verifier](verify.py) · [Prior-work search and research record](SEARCH.md)
+
+
+## Lean formalization
+
+**PROVED in Lean 4.36.0.** The [Lean file](lean/IsolationGame.lean) defines a legal move by the surviving edges it removes. It proves that the recursive solver computes the optimal continuation from every residual board: each legal move removes at least one edge, so the initial number of edges suffices as a bound on the remaining number of moves.
+
+For the triangle joined to the six-cycle, the file proves connectedness, simplicity, minimum degree two and an exact Staller-start length of four. The theorem `opening_at_z` checks that the opening is legal and leaves three moves under optimal play. The theorem `response_table` verifies the paper’s reply for every legal Dominator move after that opening. The final theorem `refutes_staller_start_bound` uses the graph to refute the universal inequality after clearing the denominator.
+
+The cycle vertices have labels 0 through 5 in the file. The named vertices `a`, `b` and `z` are 6, 7 and 8. The infinite-family theorem currently has a paper proof. To check the formalized finite result from this directory, run the following commands with Lean installed:
+
+```sh
+cd lean
+lean -DwarningAsError=true IsolationGame.lean
+```
+
+The pinned toolchain uses Lean’s standard library. The finite checks use kernel reduction with `decide`.

@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=0.94in,top=0.78in,bottom=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Staller-start counterexample in the isolation game},
+  pdfsubject={Conjecture 5.3 of Bujtás, Dravec, Henning and Klavžar}}
+\definecolor{accent}{HTML}{126158}
+\definecolor{dotgray}{HTML}{35424B}
+\tikzset{vertex/.style={circle,draw=dotgray,fill=dotgray,inner sep=0pt,minimum size=4.3pt},
+  start/.style={circle,draw=accent,fill=white,line width=1.1pt,inner sep=0pt,minimum size=6pt},
+  graph/.style={draw=dotgray,line width=.68pt,line cap=round,line join=round},
+  every label/.style={font=\small,text=black}}
+\newcommand{\ig}{\iota_g}
+\newcommand{\igs}{\iota'_g}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{conjecture}{Conjecture 5.3, Staller-start assertion}
+\setlist{nosep,topsep=4pt,leftmargin=1.6em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries A Staller-start counterexample\\[2pt] in the isolation game\par}
+  \vspace{5pt}
+  {\small Unrefereed, AI-assisted research note \enspace$\cdot$\enspace 28 November 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+Join a triangle to a six-cycle by one edge. On this nine-vertex graph, Staller can force four moves in the isolation game when she moves first. This exceeds the conjectured upper bound of \(27/7\). We give her strategy explicitly and extend the example to connected graphs of arbitrarily large order and maximum degree at most four.
+
+\section{The game and the nine-vertex example}
+
+Dominator and Staller take turns choosing vertices of a finite simple graph \(G\). After a set \(X\) of vertices has been played, a vertex is \emph{dominated} if it is in \(X\) or has a neighbor in \(X\). Call an edge \emph{surviving} if both endpoints are undominated. A move at \(v\) is legal when it dominates an endpoint of at least one surviving edge. In particular, an already dominated vertex may be played if it can still reach such an endpoint. The game ends when no edge survives. Dominator tries to finish in as few moves as possible. Staller tries to force as many as possible. Write \(\igs(G)\) for its optimal length when Staller moves first.
+
+\begin{conjecture}[Bujt\'as, Dravec, Henning and Klav\v{z}ar \cite{BDHK}]
+If \(G\) has \(n\) vertices and minimum degree at least two, then
+\(\igs(G)\le 3n/7\).
+\end{conjecture}
+
+\begin{theorem}\label{thm:small}
+The graph \(G_0\) in Figure~\ref{fig:small} has \(\igs(G_0)=4>27/7\).
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.76cm]
+  \node[vertex,label=above:$c_2$] (c2) at (5,0.92) {};
+  \node[vertex,label=above:$c_1$] (c1) at (4,0.92) {};
+  \node[vertex,label=below left:$c_0$] (c0) at (3.47,0) {};
+  \node[vertex,label=below:$c_5$] (c5) at (4,-0.92) {};
+  \node[vertex,label=below:$c_4$] (c4) at (5,-0.92) {};
+  \node[vertex,label=right:$c_3$] (c3) at (5.53,0) {};
+  \node[vertex,label=below:$a$] (a) at (1.9,0) {};
+  \node[vertex,label=below left:$b$] (b) at (.55,-.76) {};
+  \node[start,label=above left:$z$] (z) at (.55,.76) {};
+  \draw[graph] (c0)--(c1)--(c2)--(c3)--(c4)--(c5)--(c0);
+  \draw[graph] (z)--(a)--(b)--(z);
+  \draw[graph] (a)--(c0);
+\end{tikzpicture}
+\captionof{figure}{Staller opens at the circled vertex \(z\). This dominates the triangle and leaves all six cycle vertices undominated.}\label{fig:small}
+\end{center}
+
+\begin{proof}
+The graph is connected. Vertices \(a,c_0\) have degree three and the other seven vertices have degree two. After the opening at \(z\), the legal replies are the six cycle vertices and \(a\). The vertex \(b\) cannot reach a surviving edge. Read subscripts modulo six.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dominator plays & Staller replies & Edge surviving after move three\\
+\midrule
+\(c_i\) & \(c_{i+1}\) & \(c_{i+3}c_{i+4}\)\\
+\(a\)   & \(c_1\)     & \(c_3c_4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row, \(c_{i+1}\) reaches the undominated vertex \(c_{i+2}\). In the second, Dominator reaches only \(c_0\) on the cycle, and \(c_1\) reaches \(c_2\). Each reply removes an edge and leaves the displayed edge, forcing a fourth move. For the upper bound, \cite[Theorem~3.2]{BDHK} gives \(\igs(G_0)\le 9/2\). The game length is an integer, so it is exactly four.
+\end{proof}
+
+\newpage
+\section{Counterexamples of arbitrarily large order}
+
+The same excess of \(1/7\) over the proposed bound can be forced on arbitrarily large graphs. We attach pieces that each require three moves. When the number of pieces is even, taking three moves in each preserves whose turn it is to open the six-cycle.
+
+\begin{theorem}\label{thm:family}
+For every even integer \(k\ge 0\) there is a connected graph \(G_k\) on \(7k+9\) vertices, of minimum degree two and maximum degree at most four, such that
+\[
+   \igs(G_k)\ \ge\ 3k+4
+   \ =\ \frac{3|V(G_k)|+1}{7}.
+\]
+\end{theorem}
+
+\paragraph{Construction.}
+Start with \(G_0\). If \(k>0\), join the triangle vertex \(b\) to the first vertex of a new path \(h_1,\ldots,h_k\). At each \(h_i\), add two disjoint triangles. Join \(h_i\) to one vertex of each triangle, its \emph{designated vertex}. Call \(h_i\) the \emph{hub} and the seven vertices consisting of the hub and its two triangles a \emph{block}. This block is the construction of \cite[Proposition~5.2]{BDHK}. Each block meets the rest of the graph only through its hub.
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.73cm]
+  \node[vertex,label=left:$b$] (b) at (0,0) {};
+  \foreach \i/\x/\lbl in {1/1.35/1,2/3.35/2,3/6.35/k}{
+    \node[vertex,label={[xshift=2pt,yshift=2pt]below right:$h_{\lbl}$}] (h\i) at (\x,0) {};
+    \foreach \dir/\sgn in {up/1,dn/-1}{
+      \coordinate (p) at (\x,{\sgn*.62});
+      \coordinate (q) at ({\x-.47},{\sgn*1.28});
+      \coordinate (r) at ({\x+.47},{\sgn*1.28});
+      \draw[graph] (h\i)--(p) (p)--(q)--(r)--cycle;
+      \foreach \v in {p,q,r}{\node[vertex] at (\v) {};}
+    }
+  }
+  \draw[graph] (b)--(h1)--(h2) (h2)--(4.22,0) (5.45,0)--(h3);
+  \node at (4.84,0) {\(\cdots\)};
+\end{tikzpicture}
+\captionof{figure}{The path attached at \(b\), drawn schematically. The two outer vertices of each private triangle are adjacent only to vertices of that triangle.}\label{fig:path}
+\end{center}
+
+The graph remains connected, and each attachment adds exactly seven vertices. Each hub has two triangle neighbors and at most two path neighbors, counting \(b\) at the left end. The outer vertices of every private triangle have degree two. Together with the degrees in \(G_0\), this proves the order and degree assertions, including the case \(k=0\).
+
+\paragraph{Why each block needs at least three moves.}
+In each private triangle, consider the edge between the two non-designated vertices. No vertex outside that triangle can dominate either endpoint. Thus each of the two triangles must receive a move before the game ends. Staller can also ensure that the hub receives a move.
+\begin{itemize}
+  \item If Staller is first to play in the block, she chooses the hub. Both designated vertices are still undominated and incident with surviving edges. The hub move is legal even if an outside move has already dominated the hub.
+  \item If Dominator opens the block at its hub, the hub has already been played. If he opens it in a triangle, Staller immediately takes the hub. Its edge to the designated vertex in the other, untouched triangle makes this a legal move.
+\end{itemize}
+The hub and the two required triangle moves are distinct. A block is \emph{untouched} until someone selects a vertex belonging to it.
+
+\newpage
+\paragraph{Who opens the cycle?}
+Staller begins at \(z\) as before. Put \(R=\{a,c_0,\ldots,c_5\}\). Only moves in \(R\) can dominate cycle vertices. A first move there reaches at most three consecutive cycle vertices, so at least two moves in \(R\) are required. If Dominator opens \(R\), the reply table on page~\pageref{fig:small} leaves a surviving cycle edge after the second move in \(R\). In that case at least three moves in \(R\) are required. Moves in the blocks cannot change either conclusion.
+
+Staller uses the following strategy after her opening.
+\begin{enumerate}
+  \item If Dominator opens \(R\), make the indicated cycle reply. If he opens a fresh block at a triangle vertex, take its hub. One move cannot trigger both replies.
+  \item While \(R\) is untouched, prefer any legal block move to opening \(R\). Whenever Staller starts a fresh block, choose its hub. If no block move is legal, the intact cycle supplies a legal move in \(R\).
+  \item Once \(R\) has been opened, continue to enforce the block rule. All other choices may be made arbitrarily.
+\end{enumerate}
+
+\paragraph{Parity finishes the proof.}
+Suppose the game ended in at most \(3k+3\) moves. Staller's opening, the blocks, and \(R\) already require
+\[
+   \underbrace{1}_{z}
+   \quad+\quad \underbrace{3k}_{\text{blocks}}
+   \quad+\quad \underbrace{2}_{R}
+   \quad=\quad 3k+3 .
+\]
+Each allowance must therefore be exact. There was no move at \(b\), and Staller must have opened \(R\), since a Dominator opening would require a third move there.
+
+Immediately before Staller's purported first move in \(R\), no block move could have been legal, since she would have preferred it. Once a move is illegal it remains illegal, because the surviving edges can only disappear. Thus all \(3k\) block moves had already been played. With the opening at \(z\), this makes \(1+3k\) moves. For even \(k\) this number is odd, so the next player is Dominator. Thus Staller forces at least \(3k+4\) moves, and \(7(3k+4)=3(7k+9)+1\), proving Theorem~\ref{thm:family}. \hfill\(\square\)
+
+\section*{Scope and verification}
+
+The other assertion in Conjecture~5.3 concerns the Dominator-start game. The source's cycle formula already gives \(\ig(C_6)=3>18/7\) and \(\igs(C_6)=2\) \cite[Theorem~2.3]{BDHK}. The triangle in Theorem~\ref{thm:small} gives Staller a way to hand the intact cycle to Dominator. The earlier conjecture of Bre\v{s}ar et al.\ uses the ceiling \(\lceil 3n/7\rceil\) \cite[Conjecture~3.3]{BDJKR}. Our lower bound equals that ceiling at the orders constructed.
+
+\textsc{Computer-checked.} The accompanying Python verifier solves the nine-vertex example both from the set of played vertices and from the set of surviving edges. The Lean formalization proves its exact Staller-start length, verifies the opening at \(z\), and derives the failure of the universal Staller-start inequality. The proof for arbitrary even \(k\) is the written argument above.
+
+\begin{thebibliography}{9}\small
+\bibitem{BDHK}
+C.~Bujt\'as, T.~Dravec, M.~A.~Henning, and S.~Klav\v{z}ar.
+\emph{Bounds on the game isolation number and exact values for paths and cycles}.
+Discrete Mathematics \& Theoretical Computer Science \textbf{28}(2), 2026.
+\href{https://arxiv.org/abs/2507.08503v3}{arXiv:2507.08503v3}.
+\href{https://doi.org/10.46298/dmtcs.16132}{doi:10.46298/dmtcs.16132}.
+
+\bibitem{BDJKR}
+B.~Bre\v{s}ar, T.~Dravec, D.~P.~Johnston, K.~Kuenzel, and D.~F.~Rall.
+\emph{Isolation game on graphs}. Graphs and Combinatorics \textbf{42}, article~30, 2026.
+\href{https://arxiv.org/abs/2409.14180v1}{arXiv:2409.14180v1}.
+\href{https://doi.org/10.1007/s00373-026-03030-y}{doi:10.1007/s00373-026-03030-y}.
+\end{thebibliography}
+\end{document}
